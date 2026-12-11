@@ -73,7 +73,7 @@ async function home3(){const epoch=++_homeEpoch, revision=_homeRevision;const _w
  if(epoch!==_homeEpoch||!_hActive()||revision!==_homeRevision||(_homeLive&&_homeLive.epoch===epoch))return;
  const _n=_hds(_rs,_nw,_wk);const _same=_C&&_C.ds===_n;window.__hCache={me:_me,rs:_rs,nw:_nw,wk:_wk,ds:_n};me=_me;if(!_same)paint(_me,_rs,_nw,_wk)}catch(e){if(epoch===_homeEpoch&&_hActive()&&!_C&&typeof toast==='function')toast('تعذر تحميل الصفحة الرئيسية')}}
 // Home list invalidation. The server sends {t:'rooms_changed'} without room/user data after a committed change.
-const _hActive=()=>!rid&&!!document.querySelector('#nav [data-n="home"].on');
+const _hActive=()=>(!rid||window.__zlMin)&&!!document.querySelector('#nav [data-n="home"].on');
 let _homeView=null,_homeLive=null,_homeEventTimer=0;
 const _hView=()=>{const v=_homeView;return v&&v.epoch===_homeEpoch&&v.mount.isConnected&&_hActive()?v:null};
 const _hPull=(text,mode)=>{

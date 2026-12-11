@@ -1,8 +1,8 @@
 // ---- room extras: exit/minimize, hourly rank, sender spotlight ----
 let MIN=null;const realLeave=leaveRoom;
 leaveRoom=function(){if(MIN){document.body.dataset.theme='';return}realLeave()};
-function dropMin(){if(!MIN)return;const m=MIN;MIN=null;m.hold.remove();const b=document.querySelector('.minb');if(b)b.remove();realLeave()}
-function minimizeRoom(noNav){if(MIN)return;const title=(document.querySelector('.rt b')||{}).textContent||'';const hold=document.createElement('div');hold.id='minroom';hold.hidden=true;while(app.firstChild)hold.appendChild(app.firstChild);document.body.appendChild(hold);MIN={hold,id:rid,title};
+function dropMin(){if(!MIN)return;const m=MIN;MIN=null;window.__zlMin=0;window.__zlMinBg=null;m.hold.remove();const b=document.querySelector('.minb');if(b)b.remove();realLeave()}
+function minimizeRoom(noNav){if(MIN)return;const title=(document.querySelector('.rt b')||{}).textContent||'';const hold=document.createElement('div');hold.id='minroom';hold.hidden=true;while(app.firstChild)hold.appendChild(app.firstChild);document.body.appendChild(hold);MIN={hold,id:rid,title};window.__zlMin=1;window.__zlMinTheme=document.body.dataset.theme||'';document.body.dataset.theme='';document.body.style.removeProperty('background');window.__zlbg=null;
  const b=document.createElement('div');b.className='minb';b.innerHTML=`<button class="mbc" aria-label="العودة للغرفة"><i class="mr"></i>${ic('mic')}<span class="eq"><u></u><u></u><u></u></span></button><div class="mt">${esc(title)}</div><button class="mx" aria-label="إغلاق الغرفة">${ic('x')}</button>`;document.body.appendChild(b);
  let bx=0,by=0,sx=0,sy=0,ox=0,oy=0,dr=false,moved=false;
  const place=()=>{b.style.transform='translate3d('+bx+'px,'+by+'px,0)'};
@@ -12,7 +12,7 @@ function minimizeRoom(noNav){if(MIN)return;const title=(document.querySelector('
  b.addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;bx=Math.max(4,Math.min(W(),ox+dx));by=Math.max(64,Math.min(H(),oy+dy));place()});
  b.addEventListener('pointerup',()=>{if(!dr)return;dr=false;if(moved){bx=bx<innerWidth/2-b.offsetWidth/2?6:W();place()}});
  b.querySelector('.mbc').onclick=()=>{if(moved)return;restoreRoom()};b.querySelector('.mx').onclick=()=>dropMin();if(!noNav)home()}
-function restoreRoom(){if(!MIN)return;const m=MIN;MIN=null;const b=document.querySelector('.minb');if(b)b.remove();setNav(null);app.innerHTML='';while(m.hold.firstChild)app.appendChild(m.hold.firstChild);m.hold.remove();app.classList.add('inroom');scr='room';pushed()}
+function restoreRoom(){if(!MIN)return;const m=MIN;MIN=null;const b=document.querySelector('.minb');if(b)b.remove();setNav(null);app.innerHTML='';while(m.hold.firstChild)app.appendChild(m.hold.firstChild);m.hold.remove();app.classList.add('inroom');window.__zlMin=0;if(window.__zlMinTheme)document.body.dataset.theme=window.__zlMinTheme;if(window.__zlMinBg&&typeof window.zlBg==='function'){try{window.zlBg(window.__zlMinBg)}catch(e){}};scr='room';pushed()}
 function exitSheet(){try{window.__hPrefetch&&window.__hPrefetch()}catch(e){}const sh=document.createElement('div');sh.className='sheet';sh.innerHTML=`<div class="sbox exs"><div class="top"><b>مغادرة الغرفة</b></div><button class="exb" id="xo"><span class="ei">${ic('out')}</span><div><b>خروج</b><small>اترك الغرفة وأوقف الصوت</small></div></button><button class="exb" id="xm"><span class="ei m">${ic('min')}</span><div><b>تقليل</b><small>ابقَ في الغرفة كفقاعة وتصفّح التطبيق</small></div></button><button class="btn g" id="xc">إلغاء</button></div>`;
  document.body.appendChild(sh);const cl=()=>sh.remove();sh.onclick=e=>{if(e.target===sh)cl()};sh.querySelector('#xc').onclick=cl;sh.querySelector('#xo').onclick=()=>{cl();home()};sh.querySelector('#xm').onclick=()=>{cl();(window.zlMini||minimizeRoom)()}}
 IC.min='<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 14h8M12 10v4"/>';IC.x='<path d="M6 6l12 12M18 6L6 18"/>';
@@ -40,3 +40,4 @@ async function rankSheet(){const rid2=window.__roomId;if(!rid2)return;const old=
   L.innerHTML=`<div class="rkpodium">${pod(1)}${pod(0)}${pod(2)}</div>`+rows.slice(3).map((r,i)=>`<div class="rkrow" data-u="${r.id}"><em>${i+4}</em>${uav(r.id,36)}<b>${esc(r.name)}</b><span>${COIN} ${nf(r.v)}</span></div>`).join('');
   L.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{sh.remove();if(typeof userCard==='function')userCard(+b.dataset.u)})};
  sh.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>load(b.dataset.p));load('day')}
+(function(){const oz=window.zlBg;if(typeof oz!=='function')return;window.zlBg=function(m){if(window.__zlMin){window.__zlMinBg=m;window.__zlMinTheme=(m&&m.theme)||window.__zlMinTheme||'';return}return oz(m)}})();
