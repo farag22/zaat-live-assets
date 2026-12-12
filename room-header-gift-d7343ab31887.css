@@ -1,0 +1,41 @@
+/* Zaat Live: gift spotlight pill, compact gift row in the chat, and the room background that fills the whole
+   screen. Loaded after the room CSS; it only adds rules, nothing here overrides the header's own layout. */
+
+/* 1. the room background: one fixed layer, cover, full height, behind every panel */
+body::before{content:'';position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;height:var(--apph,100lvh);z-index:-2;pointer-events:none;background-color:var(--zlbg-base,#0c1220);background-image:var(--zlbg,var(--zl-main-bg,none));background-position:center top;background-size:cover;background-repeat:no-repeat}
+body::after{content:'';position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;height:var(--apph,100lvh);z-index:-1;pointer-events:none;background-image:var(--zlbg-scrim,none);background-repeat:no-repeat}
+
+/* 2. header and bottom bar sit on the photo instead of on their own opaque strips: a gradient with no edge */
+body:not(.vstage) #app.inroom .rhead{background:linear-gradient(180deg,rgba(8,4,24,.74) 0%,rgba(8,4,24,.42) 62%,rgba(8,4,24,0) 100%)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+body:not(.vstage) #app.inroom #bar{background:linear-gradient(0deg,rgba(8,4,24,.80) 0%,rgba(8,4,24,.46) 58%,rgba(8,4,24,0) 100%)!important}
+body:not(.vstage) #app.inroom #bar .ic,.appbar .rb{text-shadow:0 1px 3px rgba(0,0,0,.6)}
+
+/* 3. the chat sits directly on the photo: a text shadow costs the photo nothing */
+body:not(.vstage) #app.inroom #chat .mtx{text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 6px rgba(0,0,0,.55)}
+body:not(.vstage) #app.inroom #chat .mname b{text-shadow:0 1px 2px rgba(0,0,0,.8)}
+body:not(.vstage) #app.inroom #chat .sysb{text-shadow:0 1px 2px rgba(0,0,0,.85)}
+
+/* 4. gift row in the chat: one line, its own small gift art, never taller than the line it is given */
+#chat .gnote.g2{display:flex!important;align-items:center!important;gap:5px!important;min-height:22px!important;height:22px!important;padding:0 8px!important;margin:5px 0!important;font-size:11px!important;line-height:22px!important;white-space:nowrap!important;overflow:hidden!important;box-sizing:border-box!important;max-width:100%!important}
+#chat .gnote.g2 .gn-av{display:inline-flex!important;flex:none!important;width:18px!important;height:18px!important;overflow:hidden!important;border-radius:50%!important}
+#chat .gnote.g2 .gn-av>*{width:18px!important;height:18px!important;max-width:none!important}
+#chat .gnote.g2 .gn-i{display:inline-flex!important;flex:none!important;width:18px!important;height:18px!important;align-items:center!important;justify-content:center!important}
+#chat .gnote.g2 .gn-i img,#chat .gnote.g2 .gn-i svg{width:18px!important;height:18px!important;max-width:none!important;max-height:none!important;object-fit:contain!important;display:block!important}
+#chat .gnote.g2 .gn-n,#chat .gnote.g2 .gn-a,#chat .gnote.g2 .gn-b{line-height:22px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+#chat .gnote.g2 .gn-a{max-width:30%!important}
+#chat .gnote.g2 .gn-b{max-width:26%!important}
+#chat .gnote.g2 em{font-size:10px!important;line-height:22px!important;flex:none!important}
+#chat .gnote.g2 .gn-q{flex:none!important;line-height:22px!important}
+#chat .msg:has(.gnote.g2){min-height:32px!important;align-items:center!important;overflow:hidden!important}
+
+/* 5. gift spotlight pill under the header */
+.spot{top:var(--spottop,104px)!important;padding:4px 12px 4px 8px!important;gap:6px!important}
+.spot .sp2{flex-direction:row!important;align-items:center!important;gap:5px!important;font-size:11.5px!important}
+.spot .sp2 b{font-size:12px!important;white-space:nowrap!important}
+.spot .sp2 span{white-space:nowrap!important}
+.spot i{width:18px!important;height:18px!important}
+.spot i img,.spot i svg{width:18px!important;height:18px!important;object-fit:contain!important;display:block!important}
+
+/* the 1px rule above the message composer (#bar{border-top:1px solid var(--line)}) is removed: the composer
+   sits on the photo like the rest of the room. Nothing else about the bar changes. */
+#app.inroom #bar{border-top:0!important}

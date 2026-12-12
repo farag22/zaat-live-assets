@@ -1,0 +1,16 @@
+
+/* Room music bubble: only the record turns; rings are decorative and cannot intercept taps. */
+#musmini .mmo{overflow:visible;border:1px solid #9b77d9;background:radial-gradient(circle at 28% 10%,#785fa3,#2a1b3e 55%,#1b152d);box-shadow:0 4px 12px #0007}
+#musmini .mmo .mus-record{display:block;width:44px;height:44px;transform-origin:50% 50%;pointer-events:none}
+#musmini .mmo .mring{inset:-1px;border-radius:50%;border:1.5px solid #cbaeff;opacity:0;pointer-events:none}
+#musmini.on .mmo .mring{animation:musDiscWave 1s linear infinite}
+#musmini.on .mmo .mring:nth-child(2){animation-delay:-.16s}
+#musmini.on .mmo .mring:nth-child(3){animation-delay:-.32s}
+#musmini.on .mmo .mus-record{animation:musDiscSpin 2.4s linear infinite}
+#musmini .mmx{background:#26233a;border-color:#9a8bbf;box-shadow:0 2px 6px #0b0720a0}
+@keyframes musDiscWave{0%{opacity:0;transform:scale(1.03)}38%{opacity:.8}100%{opacity:0;transform:scale(1.38)}}
+@keyframes musDiscSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){
+ #musmini.on .mmo .mus-record,#musmini.on .mmo .mring{animation:none}
+ #musmini.on .mmo .mring:first-child{opacity:.52;transform:scale(1.1)}
+}
