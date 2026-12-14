@@ -1,0 +1,12 @@
+/* Matched badges. Local scope; the badge art, names and tier calculations are unchanged elsewhere. */
+.zbadge-strip{display:inline-flex;align-items:center;gap:4px;flex:none;white-space:nowrap;vertical-align:middle}
+.pbadges:has(>.zbadge-strip),.ppbdg:has(>.zbadge-strip){align-items:center;gap:4px;flex-wrap:nowrap}
+.pbart>.zbadge-strip{height:auto!important;padding:0!important;gap:4px!important;border:0!important;box-shadow:none;text-shadow:none}
+.zbadge-strip:empty,.pbart>.zbadge-strip:empty{display:none}
+.zbadge-strip>.vipb{box-sizing:border-box;height:21px;min-height:21px;padding:0 5px 0 1.5px;margin:0!important;flex:none;font-size:10px}
+.zcat.zlw{display:inline-flex!important;align-items:center;justify-content:flex-start;box-sizing:border-box;height:21px!important;width:42px;max-width:none;flex:none;margin:0!important;gap:4px!important;padding:0 0 0 6px!important;border-radius:7px!important;white-space:nowrap;font-size:11px!important;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;border:1px solid var(--zcat-edge)!important;color:var(--zcat-ink)!important;background:linear-gradient(145deg,var(--zcat-a),var(--zcat-b))!important}
+.zcat-w{--zcat-edge:#b88132;--zcat-ink:#ffd675;--zcat-a:#503414;--zcat-b:#2b211d}
+.zcat-c{--zcat-edge:#bd72d9;--zcat-ink:#f4d6ff;--zcat-a:#50215d;--zcat-b:#31213f}
+.zcat.zlw>img{width:13px;height:13px;display:block;object-fit:contain;flex:none}
+.zcat.zlw>span{display:flex;align-items:center;justify-content:flex-start;height:13px;line-height:13px}
+#app.inroom #chat .zbadge-strip>.vipb,.zlts .zbadge-strip>.vipb{height:21px;min-height:21px}
