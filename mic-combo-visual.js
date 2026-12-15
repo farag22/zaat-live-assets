@@ -19,7 +19,7 @@
 
  // The combo window the strip lives for, and the length of one full ring.
  // 3000 before this change; the ring is the same window, so it is one constant.
- const WINDOW_MS=8000;
+ const WINDOW_MS=3000;
 
  const painters=new WeakMap();
  const nameOf=id=>{try{return ((window.__st&&window.__st.users)||[]).find(u=>u.id===id)?.name||''}catch(e){return ''}};
