@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="108" height="108" role="img" aria-label="Zaat Live host badge">
+  <defs>
+    <linearGradient id="goldRing" x1="0.12" y1="0.06" x2="0.86" y2="0.96">
+      <stop offset="0" stop-color="#fff5d6"/>
+      <stop offset="0.16" stop-color="#f8e0a8"/>
+      <stop offset="0.38" stop-color="#e3bc79"/>
+      <stop offset="0.60" stop-color="#c59959"/>
+      <stop offset="0.80" stop-color="#976a2f"/>
+      <stop offset="1" stop-color="#634017"/>
+    </linearGradient>
+    <linearGradient id="goldGlyph" x1="0.30" y1="0.20" x2="0.72" y2="0.88">
+      <stop offset="0" stop-color="#fff6da"/>
+      <stop offset="0.34" stop-color="#f0cd8f"/>
+      <stop offset="0.66" stop-color="#c99f61"/>
+      <stop offset="1" stop-color="#8f6428"/>
+    </linearGradient>
+    <radialGradient id="face" cx="0.5" cy="0.42" r="0.62">
+      <stop offset="0" stop-color="#211d3d"/>
+      <stop offset="0.55" stop-color="#15122c"/>
+      <stop offset="1" stop-color="#0a0816"/>
+    </radialGradient>
+    <radialGradient id="faceShade" cx="0.5" cy="0.42" r="0.5">
+      <stop offset="0.72" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.55"/>
+    </radialGradient>
+    <linearGradient id="rimLight" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#fffbe4" stop-opacity="0.85"/>
+      <stop offset="0.45" stop-color="#fffbe4" stop-opacity="0"/>
+      <stop offset="1" stop-color="#5c3a12" stop-opacity="0.75"/>
+    </linearGradient>
+  </defs>
+
+  <!-- gold ring -->
+  <circle cx="50" cy="50" r="48" fill="url(#goldRing)"/>
+  <!-- dark face inside the ring -->
+  <circle cx="50" cy="50" r="37.2" fill="url(#face)"/>
+  <circle cx="50" cy="50" r="37.2" fill="url(#faceShade)"/>
+  <!-- bevel: light top-left, shadow bottom-right, crisp contour -->
+  <circle cx="50" cy="50" r="47.6" fill="none" stroke="url(#rimLight)" stroke-width="0.9" opacity="0.9"/>
+  <circle cx="50" cy="50" r="48" fill="none" stroke="#5c3a12" stroke-width="0.5" opacity="0.35"/>
+
+  <!-- mic glyph -->
+  <g fill="url(#goldGlyph)" stroke="url(#goldGlyph)">
+    <rect x="43.25" y="28.5" width="13.5" height="21.5" rx="6.75" ry="6.75" stroke="none"/>
+    <path d="M61.8 56.49 A11.8 11.8 0 0 1 38.2 56.49" fill="none" stroke-width="4" stroke-linecap="round"/>
+    <rect x="48.2" y="63.5" width="3.6" height="4.9" stroke="none"/>
+    <rect x="43.25" y="67.11" width="13.5" height="3.8" rx="1.8" ry="1.8" stroke="none"/>
+  </g>
+</svg>

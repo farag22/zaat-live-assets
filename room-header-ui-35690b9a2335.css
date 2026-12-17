@@ -3115,3 +3115,5 @@ body:not(.vstage) #app.inroom #bar {background:#100e1eeb;}
 .gcin.g-c_mxl5610c .glionimg img,.gcin.g-c_mxl5610c .glionimg video{object-fit:contain;object-position:center;-webkit-mask-image:none;mask-image:none}
 .gcin.g-c_mxl5610c .glionnote{bottom:12vh}
 .gcin.g-c_mxl5610c.out .glionstage,.gcin.g-c_mxl5610c.out .glionnote{visibility:hidden}
+/* gcount: fixed box under an occupied mic - same size from first paint, number updates in place */
+.gcount{min-width:26px;height:14px;line-height:14px;text-align:center;padding:0 3px;box-sizing:border-box}
