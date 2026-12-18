@@ -1,0 +1,49 @@
+
+/* In-room member card for OTHER members only: plain action sheet. Own card and every button keep their behaviour. */
+.ur-actions>.sbox{width:min(100%,460px);margin-inline:auto;max-height:min(82dvh,680px);overflow-y:auto;overscroll-behavior-y:contain;background:#181329;border-color:#464052;padding-block:16px max(12px,env(safe-area-inset-bottom))}
+.ur-actions-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;text-align:start}
+.ur-actions-title>b{min-width:0;overflow-wrap:anywhere}
+.ur-actions>.sbox button{min-height:44px}
+.ur-actions>.sbox>.btn,.sheet.ur-actions>.sbox>.row>.btn{font-size:14px;padding:7px 9px;margin:4px 0;box-shadow:none}
+.ur-actions>.sbox>.btn:not(.g){background:#30214c}
+.ur-actions>.sbox>#x{position:sticky;bottom:0;background:#292044}
+
+
+/* Option A sizing removed — the badge keeps its natural height again (19/21/18).
+   The wrapper stays: it is a transparent box of exactly the same layout size as the badge and only
+   carries the hit target and the layout rules the wrapped markup needs. No scale, no clipping. */
+.zlwbox{display:inline-flex;align-items:center;flex:none;vertical-align:middle}
+.zlwbox>*{pointer-events:none}
+.zbadge-strip>:where(.zlwbox)>.vipb{box-sizing:border-box;height:21px;min-height:21px;padding:0 5px 0 1.5px;margin:0!important;flex:none;font-size:10px}
+#app.inroom #chat .zbadge-strip>:where(.zlwbox)>.vipb,.zlts .zbadge-strip>:where(.zlwbox)>.vipb{height:21px;min-height:21px}
+.mch .zlwbox>.agc{min-height:0;display:inline-flex}
+.pbart>.zlwbox{height:auto!important;padding:0!important;border:0!important;box-shadow:none!important;text-shadow:none;background:none!important;gap:0!important}
+.pbart>:where(.zlwbox)>span{position:relative;height:22px;padding:0 9px 0 3px;gap:4px;font-size:11px;line-height:1;font-weight:900;border-radius:99px;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.55);border:1.5px solid transparent;display:inline-flex;align-items:center;box-shadow:0 3px 0 rgba(0,0,0,.4),0 5px 10px rgba(0,0,0,.35)}
+.pbart>:where(.zlwbox)>span svg{width:16px;height:16px;padding:2.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.75),rgba(255,255,255,.12) 60%);box-shadow:inset 0 -2px 3px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.4);filter:drop-shadow(0 1px 0 rgba(0,0,0,.4))}
+.pbart>:where(.zlwbox)>span{flex:0 0 auto!important;width:fit-content!important;min-width:0!important;max-width:none;padding:0 7px 0 2px!important;gap:3px!important;height:20px!important;font-size:10.5px!important;white-space:nowrap}
+.pbart>:where(.zlwbox)>span svg{width:15px!important;height:15px!important;padding:2.5px!important;flex:none;margin:0}
+.pbart>:where(.zlwbox)>span{border-width:1px!important;padding:0 5px 0 1.5px!important;gap:2px!important;height:18px!important;font-size:10px!important}
+
+.fgrid{--s:calc(100vw / 366)}.fgrid[data-x]{grid-template-columns:repeat(3,1fr)!important;gap:calc(var(--s)*6) calc(var(--s)*5)!important;margin:calc(var(--s)*10) calc((100% - var(--s)*346) / 2)!important}.fgrid[data-x]>button{grid-column:auto!important;height:calc(var(--s)*62);border-radius:calc(var(--s)*10);padding:calc(var(--s)*8) 0;gap:calc(var(--s)*4)}.fgrid .zlvip .ficw{position:relative;overflow:visible;min-height:calc(var(--s)*26)}.fgrid .ficw>.zlcrown{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:calc(var(--s)*49.74)!important;height:calc(var(--s)*33.16)!important;max-width:none!important;max-height:none!important}
+
+/* (ب) header match. Every length is reference-image px x (100vw/695): the reference is 695 px wide = 366 CSS px. */
+.hdr2{--k:calc(100vw / 695)}
+.hdr2 .pname{text-align:center;font-size:calc(var(--k)*33);line-height:1.15;margin:calc(var(--k)*64) calc(var(--k)*52 - 10px) 0 auto;font-weight:800;width:calc(var(--k)*220);white-space:nowrap}
+.hdr2 .chline{display:flex;align-items:center;justify-content:center!important;gap:calc(var(--k)*9)!important;margin:calc(var(--k)*13) calc(var(--k)*52 - 10px) 0 auto;font-size:calc(var(--k)*19);line-height:1.15;color:#fff;width:calc(var(--k)*220)!important}
+.hdr2 .chk{color:#ff2d3f;font-weight:800}
+.hdr2 .chsep{color:#8b8bb0}
+.hdr2 .ctyline{display:flex;align-items:center;justify-content:center!important;gap:calc(var(--k)*6)!important;text-align:center;margin:calc(var(--k)*13) calc(var(--k)*52 - 10px) 0 auto;font-size:calc(var(--k)*17);line-height:1.15;color:#cfcbe8;width:calc(var(--k)*220)!important}
+.hdr2 .ctysep{color:#8b8bb0}
+.hdr2 .ctyfans{color:#cfcbe8}
+.hdr2 .pbadges{justify-content:center!important;gap:calc(var(--k)*7)!important;margin:calc(var(--k)*10.5) calc(var(--k)*52 - 10px) 0 auto!important;width:calc(var(--k)*220)!important;transform:scale(.88);transform-origin:50% 50%}
+#app:has(.hdr2) .cover{height:calc(100vw/695*312)!important;margin:0!important;margin-inline:calc(50% - 50vw)!important;margin-top:-14px!important;width:100vw!important;border-radius:calc(100vw/695*24)!important;overflow:visible!important}
+#app .wrap:has(.hdr2){padding-top:0!important}
+#app:has(.hdr2) .cover>.pav{left:auto!important;right:calc(100vw/695*52)!important;top:calc(100vw/695*146)!important;bottom:auto!important;width:calc(100vw/695*220)!important;height:calc(100vw/695*220)!important;margin:0!important;transform:none!important}
+#app:has(.hdr2) .cover>.pav img,#app:has(.hdr2) .cover>.pav>span,#app:has(.hdr2) .cover>.pav .av{width:100%!important;height:100%!important;border-radius:50%!important}
+#app:has(.hdr2) .cover>.camb{left:auto!important;right:calc(100vw/695*44)!important;top:calc(100vw/695*332)!important;bottom:auto!important}
+#app:has(.hdr2) .cover>#pen{display:none!important}
+#app:has(.hdr2) .cover>#cvb{right:calc(100vw/695*16)!important;left:auto!important;top:calc(100vw/695*16)!important}
+
+
+#app:has(.hdr2) .cover{border-radius:calc(100vw/695*24)!important}
+#app:has(.hdr2) .cover>*:not(.pav):not(.camb):not(#cvb):not(#pen){border-radius:calc(100vw/695*24)!important}
