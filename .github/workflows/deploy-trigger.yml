@@ -16,13 +16,35 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   check:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
+      - name: keep the schedule alive
+        # GitHub disables scheduled workflows after 60 days without repository activity, which
+        # would silently stop deploys. One commit per ISO week keeps the repo active; it touches
+        # only this file, never anything the app serves.
+        env:
+          GH_TOKEN: ${{ secrets.GH_DISPATCH }}
+        run: |
+          set -euo pipefail
+          week=$(date -u +%G-W%V)
+          cur=$(curl -sf --max-time 20 -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/farag22/zaat-live-assets/contents/.github/keepalive.txt" \
+            | python3 -c "import json,sys,base64;print(base64.b64decode(json.load(sys.stdin)['content']).decode().strip())" 2>/dev/null || echo "")
+          echo "keepalive: file=[$cur] week=[$week]"
+          [ "$cur" = "$week" ] && { echo "already stamped this week"; exit 0; }
+          api="https://api.github.com/repos/farag22/zaat-live-assets/contents/.github/keepalive.txt"
+          sha=$(curl -sf --max-time 20 -H "Authorization: Bearer $GH_TOKEN" "$api" | python3 -c "import json,sys;print(json.load(sys.stdin)['sha'])" 2>/dev/null || echo "")
+          body=$(python3 -c "import json,base64,os;d={'message':'keepalive '+os.environ['W'],'content':base64.b64encode((os.environ['W']+'\n').encode()).decode()};s=os.environ.get('S') or None;d.update({'sha':s} if s else {});print(json.dumps(d))" W="$week" S="$sha")
+          code=$(curl -s -o /tmp/ka.json -w '%{http_code}' -X PUT -H "Authorization: Bearer $GH_TOKEN" \
+            -H 'Accept: application/vnd.github+json' -H 'content-type: application/json' -d "$body" "$api")
+          echo "keepalive commit: $code"; cat /tmp/ka.json || true
+          [ "$code" = 200 ] || [ "$code" = 201 ] || exit 1
+
       - name: compare GitLab main with production
         env:
           GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
@@ -38,7 +60,7 @@ jobs:
           echo "production : $live"
           if [ "$want" = "$live" ]; then echo "already deployed"; exit 0; fi
 
-          # Do not queue a second gate while one is running for the same commit.
+          # Do not queue a second gate while one is running.
           running=$(curl -sf --max-time 20 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
             "https://api.github.com/repos/farag22/zaat-live-ci/actions/runs?status=in_progress&per_page=5" \
             | python3 -c "import json,sys;print(sum(1 for r in json.load(sys.stdin).get('workflow_runs',[])))" || echo 0)
