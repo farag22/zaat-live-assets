@@ -1,0 +1,6 @@
+/* My Account only: the edit control is absent from the public profile and onboarding. */.cover:has(>#pen.zpe-trigger){height:198px;margin-bottom:6px}.cover:has(>#pen.zpe-trigger)>.pav{bottom:-14px!important}.cover:has(>#pen.zpe-trigger)>.camb{bottom:4px}
+
+/* Account grid: the seven approved drawings at 30px inside the 26px slot. The slot keeps its exact box, so cells, rows, labels and tap areas stay at their base size; the drawing is centred on the slot and overflows it. The store drawing is shifted 4px on x to clear its notification dot. */
+.fgrid .ficw{position:relative;display:block;width:26px;height:26px;flex:none}
+.fgrid .ficw>.fic{position:absolute;left:50%;top:50%;width:30px;height:30px;max-width:none;transform:translate(-50%,-50%);object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.fgrid button:has(> .ficw > .fic[src$="/store.png"]) .ficw>.fic{transform:translate(calc(-50% + 4px),-50%)}
