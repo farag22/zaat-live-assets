@@ -26,24 +26,43 @@ jobs:
       - name: keep the schedule alive
         # GitHub disables scheduled workflows after 60 days without repository activity, which
         # would silently stop deploys. One commit per ISO week keeps the repo active; it touches
-        # only this file, never anything the app serves.
+        # only this file, never anything the app serves. It can never block a deploy.
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GH_DISPATCH }}
         run: |
-          set -euo pipefail
-          week=$(date -u +%G-W%V)
-          cur=$(curl -sf --max-time 20 -H "Authorization: Bearer $GH_TOKEN" \
-            "https://api.github.com/repos/farag22/zaat-live-assets/contents/.github/keepalive.txt" \
-            | python3 -c "import json,sys,base64;print(base64.b64decode(json.load(sys.stdin)['content']).decode().strip())" 2>/dev/null || echo "")
-          echo "keepalive: file=[$cur] week=[$week]"
-          [ "$cur" = "$week" ] && { echo "already stamped this week"; exit 0; }
-          api="https://api.github.com/repos/farag22/zaat-live-assets/contents/.github/keepalive.txt"
-          sha=$(curl -sf --max-time 20 -H "Authorization: Bearer $GH_TOKEN" "$api" | python3 -c "import json,sys;print(json.load(sys.stdin)['sha'])" 2>/dev/null || echo "")
-          body=$(python3 -c "import json,base64,os;d={'message':'keepalive '+os.environ['W'],'content':base64.b64encode((os.environ['W']+'\n').encode()).decode()};s=os.environ.get('S') or None;d.update({'sha':s} if s else {});print(json.dumps(d))" W="$week" S="$sha")
-          code=$(curl -s -o /tmp/ka.json -w '%{http_code}' -X PUT -H "Authorization: Bearer $GH_TOKEN" \
-            -H 'Accept: application/vnd.github+json' -H 'content-type: application/json' -d "$body" "$api")
-          echo "keepalive commit: $code"; cat /tmp/ka.json || true
-          [ "$code" = 200 ] || [ "$code" = 201 ] || exit 1
+          python3 - <<'PYEOF'
+          import base64, datetime, json, os, urllib.request
+          tok = os.environ['GH_TOKEN']
+          api = 'https://api.github.com/repos/farag22/zaat-live-assets/contents/.github/keepalive.txt'
+          week = datetime.datetime.utcnow().strftime('%G-W%V')
+          def call(method, url, body=None):
+              req = urllib.request.Request(url, method=method,
+                  data=json.dumps(body).encode() if body else None,
+                  headers={'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json',
+                           'Content-Type': 'application/json', 'User-Agent': 'zl'})
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  return json.loads(r.read().decode() or '{}')
+          sha, cur = '', ''
+          try:
+              j = call('GET', api)
+              sha = j.get('sha', '')
+              cur = base64.b64decode(j.get('content', '')).decode().strip()
+          except Exception as e:
+              print('keepalive: no file yet')
+          print('keepalive: file=' + repr(cur) + ' week=' + week)
+          if cur == week:
+              print('keepalive: already stamped this week')
+              raise SystemExit(0)
+          body = {'message': 'keepalive ' + week, 'content': base64.b64encode((week + chr(10)).encode()).decode()}
+          if sha:
+              body['sha'] = sha
+          try:
+              call('PUT', api, body)
+              print('keepalive: stamped ' + week)
+          except Exception as e:
+              print('keepalive: stamp failed - not blocking the deploy')
+          PYEOF
 
       - name: compare GitLab main with production
         env:
