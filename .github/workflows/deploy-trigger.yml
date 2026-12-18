@@ -1,0 +1,53 @@
+# Zaat Live — deploy trigger.
+#
+# Lives in this PUBLIC repo on purpose: GitHub Actions minutes are unlimited for public
+# repositories, so polling every 5 minutes costs nothing. The private gate repo
+# (farag22/zaat-live-ci) still does all the real work: it checks out the exact commit, runs
+# e2e + sec-test, and only then deploys that commit to Render.
+#
+# Each run: read GitLab `main`, read what production reports on /api/health, and if they differ
+# (and no gate run is already in flight) ask the gate to test and deploy that commit.
+# No state is stored anywhere: the live SHA is the state.
+name: deploy-trigger
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: compare GitLab main with production
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_DISPATCH }}
+        run: |
+          set -euo pipefail
+          want=$(curl -sf --max-time 20 -H "PRIVATE-TOKEN: $GITLAB_TOKEN" \
+            "https://gitlab.com/api/v4/projects/faragaboammar20014%2Fzayrox-live/repository/branches/main" \
+            | python3 -c "import json,sys;print(json.load(sys.stdin)['commit']['id'])")
+          live=$(curl -sf --max-time 20 https://zayroxlive.us.ci/api/health \
+            | python3 -c "import json,sys;print(json.load(sys.stdin).get('commit',''))" || echo "")
+          echo "gitlab main: $want"
+          echo "production : $live"
+          if [ "$want" = "$live" ]; then echo "already deployed"; exit 0; fi
+
+          # Do not queue a second gate while one is running for the same commit.
+          running=$(curl -sf --max-time 20 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+            "https://api.github.com/repos/farag22/zaat-live-ci/actions/runs?status=in_progress&per_page=5" \
+            | python3 -c "import json,sys;print(sum(1 for r in json.load(sys.stdin).get('workflow_runs',[])))" || echo 0)
+          if [ "$running" != "0" ]; then echo "a gate run is already in progress - waiting"; exit 0; fi
+
+          echo "asking the gate to test and deploy $want"
+          code=$(curl -s -o /tmp/out.json -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' -H 'content-type: application/json' \
+            -d "{\"event_type\":\"gitlab-push\",\"client_payload\":{\"sha\":\"$want\",\"ref\":\"main\"}}" \
+            https://api.github.com/repos/farag22/zaat-live-ci/dispatches)
+          echo "dispatch: $code"; cat /tmp/out.json || true
+          [ "$code" = 204 ] || exit 1
