@@ -1,0 +1,101 @@
+
+/* Reuse approved Option A as the shared page canvas. Keep room-specific themes and artwork above it. */
+:root{--zl-main-bg:radial-gradient(ellipse 115% 40% at 105% 33%,#3b2d5a 0%,#24213e 36%,transparent 72%),radial-gradient(ellipse 116% 51% at -25% 75%,#1d354e 0%,#182334 37%,transparent 75%),linear-gradient(165deg,#141727,#0c1220 68%,#111729)}
+body:not(:has(#app.inroom)),body:has(#app.inroom):is(:not([data-theme]),[data-theme=""],[data-theme="night"]){background:transparent !important}
+#zlAllNews .sbox{background:var(--zl-main-bg) fixed !important}
+#zlAllNews .top{background:#141727}
+#app .pvtpg.pvt,.pprof,#wlc,.sheet.catfull .gcs{background:transparent!important;isolation:isolate}
+#app .pvtpg.pvt::before,.pprof::before,#wlc::before,.sheet.catfull .gcs::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--zl-main-bg)}
+.pprof .ppbg i{display:none}
+#zlsplash,.tsw[data-theme=night]{background:var(--zl-main-bg)!important}
+
+#app:not(.inroom) .hbar~#hroomlist .rcard2{background:rgba(34,29,58,.53)!important;border-color:rgba(158,141,216,.29)!important}
+#zlAllNews .sbox{max-height:86vh;overflow-y:auto}#zlAllNews .top{position:sticky;top:0;z-index:1;background:#130a35}#zlAllNews article{text-align:start;overflow-wrap:anywhere}#zlAllNews article p{margin:7px 0 0;white-space:pre-wrap}#zlAllNews .zlAllNewsStatus:empty{display:none}#zlAllNews [hidden]{display:none!important}
+/* Compact A: sender first, with the badge group on its own line. Room chat only. */
+#app.inroom #chat .msg:has(.mhd){gap:5px;max-width:calc(100% - 14px)}
+#app.inroom #chat .msg:has(.mhd) .mw{min-width:0;max-width:calc(100% - 43px)}
+#app.inroom #chat .mhd .mn>.orn{display:none}
+#app.inroom #chat .mhd{gap:2px 5px;margin:0 0 1px;min-width:0;flex-direction:column;align-items:flex-start}
+#app.inroom #chat .mhd .mn{min-width:0;max-width:100%;gap:3px}
+#app.inroom #chat .mhd .mn .mname{display:inline-flex;align-items:center;min-width:0;max-width:100%;gap:3px}
+#app.inroom #chat .mhd .mname>b{font-size:14px;font-weight:800;white-space:normal;overflow-wrap:anywhere;line-height:1.18}
+#app.inroom #chat .mhd .mch{min-width:0;max-width:100%;gap:2px;flex-wrap:wrap}
+#app.inroom #chat .mhd .zbadge-strip{gap:2px;min-width:0;max-width:100%;flex-wrap:wrap}
+#app.inroom #chat .msg:has(.mhd) .bb.vbgold{padding:4px 8px}
+#app.inroom #chat .mhd .chipfl{padding:1px 4px}
+/* Audio-room chat, standard bubble only. Corrected reference (review copy):
+   message under the badges, aligned with the name, bubble wider than the current base,
+   mixed Arabic/Latin order untouched (.mtx keeps the app's own rules). */
+body:not(.vstage) #app.inroom #chat .msg:has(> .mw > .mhd .chatPhotoSlot):has(> .mw > .bb:not([class*=" bb_"])) > .mw {
+  position:relative; box-sizing:border-box; padding-inline-start:35px; gap:5px; max-width:100%;
+}
+body:not(.vstage) #app.inroom #chat .msg:has(> .mw > .mhd .chatPhotoSlot):has(> .mw > .bb:not([class*=" bb_"])) > .mw > .mhd {
+  flex-direction:column; flex-wrap:nowrap; align-items:flex-start; gap:5px; padding:0; border:0; min-width:0;
+}
+body:not(.vstage) #app.inroom #chat .msg:has(> .mw > .mhd .chatPhotoSlot):has(> .mw > .bb:not([class*=" bb_"])) .mn {
+  min-height:22px; max-inline-size:100%;
+}
+body:not(.vstage) #app.inroom #chat .msg:has(> .mw > .mhd .chatPhotoSlot):has(> .mw > .bb:not([class*=" bb_"])) .mn > .chatPhotoSlot {
+  position:absolute; inset-inline-start:2px; inset-block-start:5px; width:26px; height:24px;
+}
+body:not(.vstage) #app.inroom #chat .msg:has(> .mw > .mhd .chatPhotoSlot):has(> .mw > .bb:not([class*=" bb_"])) .mname {
+  min-width:0; overflow-wrap:anywhere;
+}
+body:not(.vstage) #app.inroom #chat .msg:has(> .mw > .mhd .chatPhotoSlot) > .mw > .bb:not([class*=" bb_"]) {
+  min-width:112px; max-width:100%; text-align:start;
+}
+/* Chat focus mode: opening the room chat dims the whole room behind it; only the phone Back button closes it (no on-screen arrow) */
+#app.inroom.chatup::before{content:"";position:fixed;inset:0;background:rgba(4,1,14,.68);z-index:25;pointer-events:auto}
+#app.inroom.chatup .rhead{filter:brightness(.45);pointer-events:none}
+#app.inroom.chatup #vs,#app.inroom.chatup #ann,#app.inroom.chatup #rcbar,#app.inroom.chatup .dtop{pointer-events:none}
+body:not(.vstage) #app.inroom.chatup #chat{position:relative;z-index:26}
+body.vstage #app.inroom.chatup #chat{z-index:26}
+#app.inroom.chatup #bar{z-index:27}
+/* with the keyboard up (chatkb), the chat takes over the dimmed room: the middle rows hide and the chat content ends right at the lifted composer, so the composer never cuts across messages */
+#app.inroom.chatup.chatkb .seats,#app.inroom.chatup.chatkb #fx,#app.inroom.chatup.chatkb #vs,#app.inroom.chatup.chatkb #aud,#app.inroom.chatup.chatkb .dtop{display:none!important}
+#app.inroom.chatup.chatkb #chat{padding-bottom:calc(14px + var(--kb,0px))!important}
+
+
+/* Compact wealth/charisma badges: fit content, tighter number-emblem gap (approved by Tiva 23:30) */
+.zcat.zlw{min-width:0!important;gap:3px!important;height:19px!important;padding:0 4px!important}
+.zcat.zlw>.zppic{width:15px!important;height:15px!important}
+.zcat.zlw>span{flex:0 0 auto!important;font-size:11px!important;height:15px!important;line-height:15px!important}
+
+
+/* Zaat Live - wealth level 30 colours (navy body, copper inner circle) plus the approved
+   charisma gold. Scoped to the two cards of the "مستوى" page (levelScreen, matched with :has so no
+   other screen's card can qualify) and to the badge whose aria-label is exactly "الثروة 30" / "الكاريزما 30". The stage classes (zpduo-N) only
+   exist from level 40 up, so there is no stage selector that covers 30-39; the aria-label hook
+   changes level 30 alone and leaves the level-to-stage mapping untouched. */
+.nbox:has(>.zcat-w) .zcat.zlw.zcat-w[aria-label="الثروة 30"]{background:linear-gradient(135deg,#324c73,#182541)!important;border:1px solid #7d9ac8!important;color:#deebff!important;box-shadow:inset 0 1px 2px #8bbaff55!important}
+.nbox:has(>.zcat-w) .zcat.zlw.zcat-w[aria-label="الثروة 30"]>.zppic{background:#60381f!important;border:1px solid #e9a66b!important;border-radius:50%!important;box-shadow:none!important}
+.nbox:has(>.zcat-w) .zcat.zlw.zcat-w[aria-label="الثروة 30"]>.zppic>img{filter:hue-rotate(206deg) saturate(1.12)!important}
+.nbox:has(>.zcat-c) .zcat.zlw.zcat-c[aria-label="الكاريزما 30"]{filter:hue-rotate(94deg) saturate(1.07)!important}
+
+
+/* Zaat Live - level 60 on the مستوى page, both top cards, approved crystal B body (lower top
+   edge, wider sides). Wealth keeps its crown, charisma carries the approved pink jewel.
+   Each rule is confined to its own card (:has) and to the badge whose aria-label is exactly
+   that level 60 badge, so no other surface, card or level can match. Numerals stay the live
+   dynamic level in their existing position; aria-label and title are untouched. */
+.nbox:has(>.zcat-w) .zcat.zlw.zcat-w[aria-label="الثروة 60"]{position:relative;width:43.6px!important;min-width:43.6px!important;height:19px!important;padding:0!important;border:0!important;gap:0!important;background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;box-shadow:none!important;text-shadow:none!important;background-image:url(/room-badges-l60-w-b3c0f41648e6.png)!important}
+.nbox:has(>.zcat-w) .zcat.zlw.zcat-w[aria-label="الثروة 60"]>.zppic{display:none!important}
+.nbox:has(>.zcat-w) .zcat.zlw.zcat-w[aria-label="الثروة 60"]>span{position:absolute!important;left:33.33%!important;top:50%!important;transform:translate(-50%,-50%)!important;font-size:11px!important;height:auto!important;line-height:1!important;font-weight:900!important;font-variant-numeric:tabular-nums}
+.nbox:has(>.zcat-c) .zcat.zlw.zcat-c[aria-label="الكاريزما 60"]{position:relative;width:43.6px!important;min-width:43.6px!important;height:19px!important;padding:0!important;border:0!important;gap:0!important;background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;box-shadow:none!important;text-shadow:none!important;background-image:url(/room-badges-l60-c-84b7c0fc6689.png)!important}
+.nbox:has(>.zcat-c) .zcat.zlw.zcat-c[aria-label="الكاريزما 60"]>.zppic{display:none!important}
+.nbox:has(>.zcat-c) .zcat.zlw.zcat-c[aria-label="الكاريزما 60"]>span{position:absolute!important;left:33.33%!important;top:50%!important;transform:translate(-50%,-50%)!important;font-size:11px!important;height:auto!important;line-height:1!important;font-weight:900!important;font-variant-numeric:tabular-nums}
+
+
+/* Zaat Live - level 60 approved look on EVERY strip that renders a wealth or charisma badge,
+   single badges included. GENERAL selector keyed only on the badge itself (its aria-label carries
+   the real level); the two مستوى cards are excluded structurally with :not(.nbox *), so their look
+   comes only from their own live rule. Wealth gets the crown art, charisma the pink jewel, by
+   badge type. Only an actual level-60 badge matches; the numeral stays the live value, aria-label
+   and title are untouched, and no badge is added anywhere. */
+.zcat.zlw.zcat-w[aria-label="الثروة 60"]:not(.nbox *){position:relative;width:43.6px!important;min-width:43.6px!important;height:19px!important;padding:0!important;border:0!important;gap:0!important;background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;box-shadow:none!important;text-shadow:none!important;background-image:url(/room-badges-l60-w-b3c0f41648e6.png)!important}
+.zcat.zlw.zcat-w[aria-label="الثروة 60"]:not(.nbox *)>.zppic{display:none!important}
+.zcat.zlw.zcat-w[aria-label="الثروة 60"]:not(.nbox *)>span{position:absolute!important;left:33.33%!important;top:50%!important;transform:translate(-50%,-50%)!important;font-size:11px!important;height:auto!important;line-height:1!important;font-weight:900!important;font-variant-numeric:tabular-nums}
+.zcat.zlw.zcat-c[aria-label="الكاريزما 60"]:not(.nbox *){position:relative;width:43.6px!important;min-width:43.6px!important;height:19px!important;padding:0!important;border:0!important;gap:0!important;background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important;box-shadow:none!important;text-shadow:none!important;background-image:url(/room-badges-l60-c-84b7c0fc6689.png)!important}
+.zcat.zlw.zcat-c[aria-label="الكاريزما 60"]:not(.nbox *)>.zppic{display:none!important}
+.zcat.zlw.zcat-c[aria-label="الكاريزما 60"]:not(.nbox *)>span{position:absolute!important;left:33.33%!important;top:50%!important;transform:translate(-50%,-50%)!important;font-size:11px!important;height:auto!important;line-height:1!important;font-weight:900!important;font-variant-numeric:tabular-nums}
+ 
