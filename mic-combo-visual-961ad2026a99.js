@@ -110,15 +110,11 @@
 
  // The button and its ring grow once, on the press that starts the window, and stay grown until the
  // ring runs out (approved mockup, Dec 18). Nothing here gates a send.
- // No gold Go on screen (a gift the panel does not offer as a combo) means no ring either: an empty
- // ring around nothing is what Farag saw on his phone.
- const goShown=()=>{try{const b=document.querySelector('#micComboStrip .zlcv-go');return !!b&&getComputedStyle(b).display!=='none'}catch(e){return false}};
- const grow=()=>{try{if(!goShown())return;const wrap=ringOf();if(wrap)wrap.classList.add('zlcv-on')}catch(e){}};
+ const grow=()=>{try{const wrap=ringOf();if(wrap)wrap.classList.add('zlcv-on')}catch(e){}};
  const shrink=()=>{try{const wrap=document.querySelector('#micComboStrip .zlcv-go-wrap');if(wrap)wrap.classList.remove('zlcv-on')}catch(e){}};
 
  const drain=(end)=>{
   try{
-   if(!goShown()){if(ringSvg)ringSvg.remove();ringSvg=null;ringArc=null;return}
    const wrap=ringOf();
    if(!wrap||!ringArc)return;
    cancelAnimationFrame(ringRaf);
