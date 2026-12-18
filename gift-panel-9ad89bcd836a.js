@@ -91,7 +91,10 @@ function paintComboStrip(sh,sender,selection,adapter){
   }
   count=Number.isSafeInteger(display.count)&&display.count>0?display.count:0;until=Number.isFinite(display.until)?display.until:0;clearTimeout(timer);if(until>performance.now())timer=setTimeout(clean,until-performance.now());
   root.classList.toggle('zlcv-mics',display.mode==='mic-only');
-  const lk=(window.__zlGiftCat&&window.__zlGiftCat[display.gift])||((window.CFG&&Array.isArray(CFG.gifts)?CFG.gifts:[]).find(g=>g&&g.id===display.gift));const visualOnly=!(lk&&lk.lucky);const go=root.querySelector('.zlcv-go');go.style.display=visualOnly?'none':'';go.disabled=visualOnly||!count||performance.now()>=until||typeof adapter.onGo!=='function';
+  // The combo button is the approved gold Go for every gift, not only lucky ones (Farag, Dec 18:
+  // "the combo button must look like the approved mockup"). The send path is goSend, unchanged:
+  // same validation, same one press one send, same charge.
+  const go=root.querySelector('.zlcv-go');go.style.display='';go.disabled=!count||performance.now()>=until||typeof adapter.onGo!=='function';
   root.querySelector('.zlcv-art').innerHTML=giftArt(display.gift,'zlcv-gift-thumb')||gsvg('box','zlcv-gift-thumb');
   text('.zlcv-count',count||'');text('.zlcv-gift',display.title);text('.zlcv-sender',sender.name);
   text('.zlcv-prefix',display.mode==='single'?'يرسل إلى':'');
